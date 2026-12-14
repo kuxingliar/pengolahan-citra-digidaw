@@ -35,9 +35,11 @@ def angka(x, d=2):
     return f'{x:,.{d}f}'.replace(',', '_').replace('.', ',').replace('_', '.')
 
 
-st.set_page_config(page_title='Tutupan Kanopi Kampus UHO', page_icon='🌳', layout='wide')
-st.title('Analisis Tutupan Kanopi Pohon di Lingkungan Kampus')
-st.caption('Metode Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone · Kelompok 7')
+st.set_page_config(page_title='Deteksi Tutupan Kanopi Pohon', page_icon='🌳', layout='wide')
+st.title('Deteksi Tutupan Kanopi Pohon dari Citra Drone')
+st.caption('Unggah foto drone baru, lalu model SVM atau KNN memperkirakan persen dan luas kanopi pohon. '
+           'Kelompok 7 · Analisis Tutupan Kanopi Pohon di Lingkungan Kampus Menggunakan Metode '
+           'Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone')
 
 with st.sidebar:
     st.header('Parameter')
