@@ -1,0 +1,6 @@
+Ciri,F1 patch,Akurasi patch,IoU piksel gabungan
+Gabungan (18),0.8599,0.9374,0.6089
+Warna saja: HSV + hijau + LAB (10),0.8542,0.9357,0.5978
+Tekstur GLCM saja (8),0.6853,0.8575,0.4488
+Tanpa LAB / model lama (15),0.8353,0.9268,0.5857
+Tanpa hijau_prop (17),0.8593,0.9371,0.6086

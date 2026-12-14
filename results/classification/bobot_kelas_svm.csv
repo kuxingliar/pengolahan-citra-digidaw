@@ -1,0 +1,3 @@
+varian,IoU,Presisi,Recall,selisih_tutupan
+SVM tanpa bobot kelas (dipakai),0.6089,0.767,0.7472,6.2961
+SVM class_weight=balanced,0.6104,0.6991,0.8279,7.4472
