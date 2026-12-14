@@ -7,8 +7,9 @@ Sistem ini memperkirakan persen dan luas tutupan kanopi pohon dari foto drone. A
 ## Struktur repositori
 
 ```
-Proyek-Kanopi-Kampus/
+pengolahan-citra-digidaw/
 ├── kanopi_kampus_uho.ipynb   # notebook utama, bagian 0-11
+├── app.py                    # demo web Streamlit
 ├── canopy/                   # modul pipeline (ditulis oleh bagian 10 notebook)
 │   ├── preprocess.py         # resize, CLAHE LAB, filter Gaussian adaptif
 │   ├── segment.py            # ambang HSV
@@ -18,9 +19,7 @@ Proyek-Kanopi-Kampus/
 ├── models/                   # scaler.joblib, svm.joblib, knn.joblib, info_model.json
 ├── anotasi/
 │   ├── daftar_citra.csv      # 129 foto: koordinat, blok spasial, penanda anotasi
-│   ├── poligon_coco.json     # ground truth 20 foto (COCO, Roboflow)
-│   ├── img/                  # 20 foto anotasi, PNG 1024×768
-│   └── mask/                 # mask biner hasil poligon
+│   └── poligon_coco.json     # ground truth 20 foto (COCO, Roboflow)
 ├── results/                  # gambar dan tabel tiap tahap
 └── requirements.txt
 ```
@@ -32,6 +31,15 @@ Proyek-Kanopi-Kampus/
 3. Jalankan sel bagian 0 (sel pemulihan) setiap sesi baru, lalu jalankan semua sel secara berurutan.
 4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid/`, `results/area/prediksi_129.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
 5. Demo: jalankan bagian 11, lalu buka tautan Gradio yang muncul. Unggah citra drone, pilih model, dan atur parameter CLAHE dan morfologi.
+
+Demo Streamlit (di komputer sendiri, dari folder repo ini):
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Demo daring dapat dipasang di Streamlit Community Cloud dengan memilih repo ini dan berkas `app.py`.
 
 Memakai modul tanpa notebook:
 
