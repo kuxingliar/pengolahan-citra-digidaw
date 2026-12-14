@@ -8,7 +8,7 @@ Sistem ini memperkirakan persen dan luas tutupan kanopi pohon dari foto drone. A
 
 ```
 pengolahan-citra-digidaw/
-├── pengolahan-citra-digidaw-klp11.ipynb   # notebook utama, bagian 0-11
+├── pengolahan-citra-digidaw-klp7.ipynb   # notebook utama, bagian 0-11
 ├── app.py                    # demo web Streamlit
 ├── canopy/                   # modul pipeline (ditulis oleh bagian 10 notebook)
 │   ├── preprocess.py         # resize, CLAHE LAB, filter Gaussian adaptif
@@ -27,7 +27,7 @@ pengolahan-citra-digidaw/
 ## Cara menjalankan
 
 1. Simpan foto drone di Google Drive `MyDrive/Citra Drone Kampus/` dan folder proyek di `MyDrive/Proyek-Kanopi-Kampus/`.
-2. Buka `pengolahan-citra-digidaw-klp11.ipynb` di Google Colab.
+2. Buka `pengolahan-citra-digidaw-klp7.ipynb` di Google Colab.
 3. Jalankan sel bagian 0 (sel pemulihan) setiap sesi baru, lalu jalankan semua sel secara berurutan.
 4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid/`, `results/area/prediksi_129.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
 5. Demo: jalankan bagian 11, lalu buka tautan Gradio yang muncul. Unggah citra drone, pilih model, dan atur parameter CLAHE dan morfologi.
