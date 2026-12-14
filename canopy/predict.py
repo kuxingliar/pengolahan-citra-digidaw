@@ -1,4 +1,6 @@
+import json
 import os
+import cv2
 import joblib
 import numpy as np
 from .preprocess import resize_kerja, preprocess
@@ -8,13 +10,28 @@ from .features import fitur_grid, PS
 
 
 def muat_model(model_dir):
-    return {k: joblib.load(os.path.join(model_dir, f'{k}.joblib')) for k in ('scaler', 'svm', 'knn')}
+    m = {k: joblib.load(os.path.join(model_dir, f'{k}.joblib')) for k in ('scaler', 'svm', 'knn')}
+    info = os.path.join(model_dir, 'info_model.json')
+    m['min_patch'] = json.load(open(info)).get('min_patch', 1) if os.path.exists(info) else 1
+    return m
 
 
-def prediksi_grid(img, scaler, clf, ps=PS):
+def buang_gumpalan(p, min_patch, gh, gw):
+    """Komponen kanopi (8-tetangga) lebih kecil dari min_patch patch dijadikan non-kanopi."""
+    g = np.asarray(p).reshape(gh, gw).astype(np.uint8)
+    if min_patch <= 1:
+        return g.ravel()
+    n, lab, st, _ = cv2.connectedComponentsWithStats(g, connectivity=8)
+    simpan = np.zeros(n, bool)
+    simpan[1:] = st[1:, cv2.CC_STAT_AREA] >= min_patch
+    return simpan[lab].astype(np.uint8).ravel()
+
+
+def prediksi_grid(img, scaler, clf, ps=PS, min_patch=1):
     """Patch ps x ps tanpa tumpang tindih; kembalikan mask 0/255."""
     gh, gw = img.shape[0] // ps, img.shape[1] // ps
-    p = clf.predict(scaler.transform(fitur_grid(img, ps))).reshape(gh, gw).astype(np.uint8)
+    p = clf.predict(scaler.transform(fitur_grid(img, ps)))
+    p = buang_gumpalan(p, min_patch, gh, gw).reshape(gh, gw).astype(np.uint8)
     return np.kron(p, np.ones((ps, ps), dtype=np.uint8)) * 255
 
 
@@ -27,7 +44,7 @@ def predict_image(img_bgr, models, model='svm', gsd_cm=None, clip=2.0, tile=8, s
     hsv_raw = seg_hsv(pre, hsv_lo, hsv_hi)
     hsv_mor = refine_mask(hsv_raw, k_open, k_close, min_area)
     tepi = tepi_canny(pre)
-    mask = prediksi_grid(pre, models['scaler'], models[model])
+    mask = prediksi_grid(pre, models['scaler'], models[model], min_patch=models.get('min_patch', 1))
     mh, mw = mask.shape
     overlay = pre[:mh, :mw].copy()
     overlay[mask > 0] = (0.5 * overlay[mask > 0] + 0.5 * np.array([0, 255, 0])).astype(np.uint8)

@@ -1,5 +1,5 @@
 {
- "dilatih": "2026-12-14 07:54",
+ "dilatih": "2026-12-14 10:18",
  "foto": [
   "PTSC_0183",
   "PTSC_0187",
@@ -39,11 +39,15 @@
   "energy_mean",
   "energy_std",
   "correlation_mean",
-  "correlation_std"
+  "correlation_std",
+  "a_mean",
+  "a_std",
+  "b_mean"
  ],
  "ps": 32,
  "svm_C": 1.0,
  "knn_k": 5,
- "iou_lobo_svm": 0.5857,
- "iou_lobo_knn": 0.5625
+ "min_patch": 1,
+ "iou_lobo_svm": 0.6089,
+ "iou_lobo_knn": 0.5779
 }

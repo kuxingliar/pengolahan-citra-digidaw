@@ -33,7 +33,7 @@ def ke_rgb(g):
 st.set_page_config(page_title='Tutupan Kanopi Kampus UHO', layout='wide')
 st.title('Analisis Tutupan Kanopi Kampus Hijau UHO')
 st.caption('Praproses CLAHE, segmentasi HSV, morfologi, lalu klasifikasi patch 32×32 '
-           '(ciri HSV + GLCM) dengan SVM atau k-NN.')
+           '(ciri HSV, GLCM, dan LAB) dengan SVM atau k-NN.')
 
 with st.sidebar:
     st.header('Parameter')
