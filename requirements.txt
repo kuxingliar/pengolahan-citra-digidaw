@@ -1,8 +1,7 @@
 numpy
-pandas
-opencv-python
-matplotlib
-scikit-learn
+opencv-python-headless
 scikit-image
+scikit-learn  # ganti jadi scikit-learn==<versi Colab>, cek dengan sklearn.__version__
+joblib
 pillow
-imagehash
+streamlit>=1.50
