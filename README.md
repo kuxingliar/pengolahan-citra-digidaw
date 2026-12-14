@@ -1,1 +1,90 @@
-# pengolahan-citra-digidaw
+# Analisis Tutupan Kanopi Pohon Kampus Hijau UHO dari Citra Drone
+
+Proyek Akhir (UAS) Pengolahan Citra Digital (EEA65058), Universitas Halu Oleo. Topik 11: tutupan pohon Kampus Hijau UHO dari foto udara.
+
+Sistem ini memperkirakan persen dan luas tutupan kanopi pohon dari foto drone. Alurnya: praproses (CLAHE), segmentasi vegetasi (HSV, ExG + Otsu), penyempurnaan (Canny, opening, closing, komponen terhubung), lalu klasifikasi patch 32×32 dengan ciri warna HSV dan tekstur GLCM memakai SVM dan k-NN. Evaluasi memakai IoU dan Dice piksel terhadap 20 foto beranotasi poligon, dengan validasi silang leave-one-block-out.
+
+## Struktur repositori
+
+```
+Proyek-Kanopi-Kampus/
+├── kanopi_kampus_uho.ipynb   # notebook utama, bagian 0-11
+├── canopy/                   # modul pipeline (ditulis oleh bagian 10 notebook)
+│   ├── preprocess.py         # resize, CLAHE LAB, filter Gaussian adaptif
+│   ├── segment.py            # ambang HSV
+│   ├── morph.py              # opening, closing, komponen terhubung, Canny
+│   ├── features.py           # 15 ciri HSV + GLCM per patch
+│   └── predict.py            # muat_model, predict_image
+├── models/                   # scaler.joblib, svm.joblib, knn.joblib, info_model.json
+├── anotasi/
+│   ├── daftar_citra.csv      # 129 foto: koordinat, blok spasial, penanda anotasi
+│   ├── poligon_coco.json     # ground truth 20 foto (COCO, Roboflow)
+│   ├── img/                  # 20 foto anotasi, PNG 1024×768
+│   └── mask/                 # mask biner hasil poligon
+├── results/                  # gambar dan tabel tiap tahap
+└── requirements.txt
+```
+
+## Cara menjalankan
+
+1. Simpan foto drone di Google Drive `MyDrive/Citra Drone Kampus/` dan folder proyek di `MyDrive/Proyek-Kanopi-Kampus/`.
+2. Buka `kanopi_kampus_uho.ipynb` di Google Colab.
+3. Jalankan sel bagian 0 (sel pemulihan) setiap sesi baru, lalu jalankan semua sel secara berurutan.
+4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid/`, `results/area/prediksi_129.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
+5. Demo: jalankan bagian 11, lalu buka tautan Gradio yang muncul. Unggah citra drone, pilih model, dan atur parameter CLAHE dan morfologi.
+
+Memakai modul tanpa notebook:
+
+```python
+import cv2
+from canopy import muat_model, predict_image
+models = muat_model('models')
+hasil = predict_image(cv2.imread('foto.jpg'), models, 'svm', gsd_cm=4.1)
+print(hasil['pct_model'], hasil['luas_m2'])
+```
+
+## Data
+
+| Data | Keterangan |
+|---|---|
+| Foto drone | 131 foto 4000×3000 px, drone Potensic ATOM 2, Kampus Hijau UHO, Kendari. Sesi 4, 6, dan 12 Desember 2026, ketinggian sekitar 91–120 m, GSD sekitar 4,1 cm/piksel. Dua duplikat dibuang, tersisa 129 foto. Diambil oleh tim sendiri. |
+| Ground truth | 20 foto (4 per blok spasial), 725 poligon tajuk pohon. Dibuat di Roboflow Annotate dengan bantuan Smart Polygon, lalu diperiksa dan dikoreksi manual. Aturan: hanya tajuk pohon (termasuk meranggas); semak, rumput, tanah, jalan, atap, dan bayangan bukan kanopi. |
+| Uji tambahan | PTSC_0244 dan PTSC_0305 dengan poligon CVAT terpisah (`instances_default.json`), tidak ikut dilatih. |
+
+Lisensi dan izin: [isi izin pengambilan foto di area kampus dan lisensi data].
+
+## Hasil utama
+
+Evaluasi leave-one-block-out (5 blok, buffer 100 m) pada 20 foto beranotasi, level piksel terhadap poligon (`results/classification/iou_piksel_ringkasan.csv`):
+
+| Metode | IoU gabungan | Dice | Presisi | Recall | Selisih tutupan (poin %) |
+|---|---|---|---|---|---|
+| SVM (RBF, tanpa bobot kelas) | 0,586 | 0,739 | 0,749 | 0,729 | 7,2 |
+| k-NN (k=5) | 0,563 | 0,720 | 0,725 | 0,715 | 6,9 |
+| HSV + morfologi | 0,550 | 0,710 | 0,642 | 0,793 | 7,4 |
+| ExG + Otsu + morfologi | 0,279 | 0,437 | 0,484 | 0,398 | 23,4 |
+
+Level patch (12.221 patch murni): SVM akurasi 0,927 dan F1 kanopi 0,835; k-NN akurasi 0,913 dan F1 kanopi 0,805.
+
+Model final dijalankan pada 129 foto: tutupan rata-rata 34,9% (SVM). Perkiraan kasar luas kanopi pada area terliput (96,1 ha) sekitar 33,6 ha.
+
+## Batasan
+
+- GSD dan luas diturunkan dari ketinggian EXIF GPS dan asumsi sensor, sehingga luas bersifat perkiraan.
+- Foto saling tumpang tindih tinggi, sehingga luas per foto tidak dijumlahkan. Luas kampus pada bagian 9.2 hanya perkiraan kasar (union jejak foto × rata-rata persen tutupan).
+- Batas pohon dan semak rapat sulit dibedakan dari atas, sehingga poligon mengandung subjektivitas.
+- Ciri proporsi hijau memakai ambang HSV yang sama dengan segmentasi; sumbangannya diuji dengan ablasi (bagian 7.3).
+
+## Pernyataan penggunaan AI
+
+| Alat | Dipakai untuk |
+|---|---|
+| Claude (Anthropic) | Saran rancangan pipeline dan evaluasi, penulisan dan perapian kode notebook, draf teks penjelasan |
+| Gemini (Google) | Saran kode tahap lanjutan (luas, demo web) |
+| Roboflow Smart Polygon (SAM) | Bantuan membuat poligon awal, lalu dikoreksi manual |
+
+Seluruh kode dijalankan, angka diperiksa, dan rujukan diverifikasi sendiri oleh tim.
+
+## Riwayat perubahan
+
+Lihat riwayat commit repositori.
