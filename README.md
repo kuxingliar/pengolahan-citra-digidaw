@@ -29,7 +29,7 @@ pengolahan-citra-digidaw/
 1. Simpan foto drone di Google Drive `MyDrive/Citra Drone Kampus/` dan folder proyek di `MyDrive/Proyek-Kanopi-Kampus/`.
 2. Buka `pengolahan-citra-digidaw-klp7.ipynb` di Google Colab.
 3. Jalankan sel bagian 0 (sel pemulihan) setiap sesi baru, lalu jalankan semua sel secara berurutan.
-4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid/`, `results/area/prediksi_129.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
+4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid18/`, `results/area/prediksi_129_18ciri.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
 5. Demo: jalankan bagian 11, lalu buka tautan Gradio yang muncul. Unggah citra drone, pilih model, dan atur parameter CLAHE dan morfologi.
 
 Demo Streamlit (di komputer sendiri, dari folder repo ini):
