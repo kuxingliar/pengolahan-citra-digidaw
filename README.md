@@ -1,5 +1,7 @@
 # Analisis Tutupan Kanopi Pohon Kampus Hijau UHO dari Citra Drone
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kuxingliar/pengolahan-citra-digidaw/blob/main/pengolahan-citra-digidaw-klp7.ipynb)
+
 Proyek Akhir (UAS) Pengolahan Citra Digital (EEA65058), Universitas Halu Oleo. Topik 11: tutupan pohon Kampus Hijau UHO dari foto udara.
 
 Sistem ini memperkirakan persen dan luas tutupan kanopi pohon dari foto drone. Alurnya: praproses (CLAHE), segmentasi vegetasi (HSV, ExG + Otsu), penyempurnaan (Canny, opening, closing, komponen terhubung), lalu klasifikasi patch 32×32 dengan 18 ciri (warna HSV, proporsi hijau, tekstur GLCM, warna LAB a*/b*) memakai SVM dan k-NN. Evaluasi memakai IoU dan Dice piksel terhadap 20 foto beranotasi poligon, dengan validasi silang leave-one-block-out.
