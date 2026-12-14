@@ -61,7 +61,7 @@ print(hasil['pct_model'], hasil['luas_m2'])
 | Ground truth | 20 foto (4 per blok spasial), 725 poligon tajuk pohon. Dibuat di Roboflow Annotate dengan bantuan Smart Polygon, lalu diperiksa dan dikoreksi manual. Aturan: hanya tajuk pohon (termasuk meranggas); semak, rumput, tanah, jalan, atap, dan bayangan bukan kanopi. |
 | Uji tambahan | PTSC_0244 dan PTSC_0305 dengan poligon CVAT terpisah (`instances_default.json`), tidak ikut dilatih. |
 
-Lisensi dan izin: [isi izin pengambilan foto di area kampus dan lisensi data].
+Lisensi dan izin: foto diambil oleh tim di area Kampus Hijau UHO untuk tugas UAS mata kuliah Pengolahan Citra Digital, atas sepengetahuan dosen pengampu. Tidak ada izin terbang resmi terpisah dari pihak kampus. Data foto dan anotasi hanya untuk keperluan akademik dan pendidikan; penggunaan di luar itu perlu izin dari tim.
 
 ## Hasil utama
 
