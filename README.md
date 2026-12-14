@@ -74,13 +74,18 @@ Evaluasi leave-one-block-out (5 blok, buffer 100 m) pada 20 foto beranotasi, lev
 
 Level patch (12.221 patch murni): SVM akurasi 0,927 dan F1 kanopi 0,835; k-NN akurasi 0,913 dan F1 kanopi 0,805.
 
-Model final dijalankan pada 129 foto: tutupan rata-rata 34,9% (SVM). Perkiraan kasar luas kanopi pada area terliput (96,1 ha) sekitar 33,6 ha.
+Model final dijalankan pada 129 foto: tutupan rata-rata 26,1% (SVM; HSV + morfologi 33,6%). Perkiraan kasar luas kanopi pada area terliput (96,1 ha) sekitar 25,1 ha.
+
+Uji di luar data latih (poligon CVAT terpisah): PTSC_0244 IoU SVM 0,249 vs HSV 0,379; PTSC_0305 IoU SVM 0,505 vs HSV 0,303. Pada kedua foto SVM cenderung melebihkan tutupan.
+
+Ciri warna tambahan (bagian 7.6, LOBO yang sama): menambah rata-rata/simpangan a* dan rata-rata b* LAB menaikkan IoU SVM dari 0,586 menjadi 0,609 (presisi 0,767, recall 0,747, selisih tutupan 6,3 poin).
 
 ## Batasan
 
 - GSD dan luas diturunkan dari ketinggian EXIF GPS dan asumsi sensor, sehingga luas bersifat perkiraan.
 - Foto saling tumpang tindih tinggi, sehingga luas per foto tidak dijumlahkan. Luas kampus pada bagian 9.2 hanya perkiraan kasar (union jejak foto × rata-rata persen tutupan).
 - Batas pohon dan semak rapat sulit dibedakan dari atas, sehingga poligon mengandung subjektivitas.
+- Tajuk hijau gelap atau teduh sering terlewat karena saturasinya rendah; ciri LAB (bagian 7.6) hanya sedikit membantu.
 - Ciri proporsi hijau memakai ambang HSV yang sama dengan segmentasi; sumbangannya diuji dengan ablasi (bagian 7.3).
 
 ## Pernyataan penggunaan AI
