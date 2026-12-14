@@ -1,7 +1,8 @@
 numpy
 opencv-python-headless
 scikit-image
-scikit-learn  # ganti jadi scikit-learn==<versi Colab>, cek dengan sklearn.__version__
+PyWavelets
+scikit-learn==1.6.1
 joblib
 pillow
 streamlit>=1.50
