@@ -1,6 +1,6 @@
 # Analisis Tutupan Kanopi Pohon di Lingkungan Kampus Menggunakan Metode Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kuxingliar/pengolahan-citra-digidaw/blob/main/pengolahan-citra-digidaw-klp7.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kuxingliar/pengolahan-citra-digidaw/blob/main/K07_PCD_UAS_Tutupan_Kanopi_UHO.ipynb)
 
 Proyek Akhir (UAS) Pengolahan Citra Digital (EEA65058), Universitas Halu Oleo. Topik 11: tutupan pohon Kampus Hijau UHO dari foto udara.
 
@@ -10,7 +10,7 @@ Sistem ini memperkirakan persen dan luas tutupan kanopi pohon dari foto drone. A
 
 ```
 pengolahan-citra-digidaw/
-├── pengolahan-citra-digidaw-klp7.ipynb   # notebook utama, bagian 0-11
+├── K07_PCD_UAS_Tutupan_Kanopi_UHO.ipynb        # notebook utama, bagian 0-11
 ├── app.py                    # demo web Streamlit
 ├── canopy/                   # modul pipeline (ditulis oleh bagian 10 notebook)
 │   ├── preprocess.py         # resize, CLAHE LAB, filter Gaussian adaptif
@@ -29,7 +29,7 @@ pengolahan-citra-digidaw/
 ## Cara menjalankan
 
 1. Unduh foto drone dari [Google Drive](https://drive.google.com/drive/folders/1atj4ZNy319P14mHKjfCLYwbueMSKiJfA?usp=sharing), lalu simpan di Google Drive `MyDrive/Citra Drone Kampus/` dan folder proyek di `MyDrive/Proyek-Kanopi-Kampus/`.
-2. Buka `pengolahan-citra-digidaw-klp7.ipynb` di Google Colab.
+2. Buka `K07_PCD_UAS_Tutupan_Kanopi_UHO.ipynb` di Google Colab.
 3. Jalankan sel bagian 0 (sel pemulihan) setiap sesi baru, lalu jalankan semua sel secara berurutan.
 4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid18/`, `results/area/prediksi_129_18ciri.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
 5. Demo: jalankan bagian 11, lalu buka tautan Gradio yang muncul. Unggah citra drone, pilih model, dan atur parameter CLAHE dan morfologi.
