@@ -1,4 +1,4 @@
-"""Demo Streamlit: Analisis Tutupan Kanopi Kampus Hijau UHO.
+"""Demo Streamlit: Analisis Tutupan Kanopi Pohon di Lingkungan Kampus Menggunakan Metode Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone.
 
 Jalankan dari folder proyek (yang berisi canopy/ dan models/):
     streamlit run app.py
@@ -31,7 +31,8 @@ def ke_rgb(g):
 
 
 st.set_page_config(page_title='Tutupan Kanopi Kampus UHO', layout='wide')
-st.title('Analisis Tutupan Kanopi Kampus Hijau UHO')
+st.title('Analisis Tutupan Kanopi Pohon di Lingkungan Kampus')
+st.caption('Metode Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone')
 st.caption('Praproses CLAHE, segmentasi HSV, morfologi, lalu klasifikasi patch 32×32 '
            '(ciri HSV, GLCM, dan LAB) dengan SVM atau k-NN.')
 

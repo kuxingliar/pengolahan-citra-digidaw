@@ -1,4 +1,4 @@
-# Analisis Tutupan Kanopi Pohon Kampus Hijau UHO dari Citra Drone
+# Analisis Tutupan Kanopi Pohon di Lingkungan Kampus Menggunakan Metode Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kuxingliar/pengolahan-citra-digidaw/blob/main/pengolahan-citra-digidaw-klp7.ipynb)
 
