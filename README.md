@@ -28,7 +28,7 @@ pengolahan-citra-digidaw/
 
 ## Cara menjalankan
 
-1. Simpan foto drone di Google Drive `MyDrive/Citra Drone Kampus/` dan folder proyek di `MyDrive/Proyek-Kanopi-Kampus/`.
+1. Unduh foto drone dari [Google Drive](https://drive.google.com/drive/folders/1atj4ZNy319P14mHKjfCLYwbueMSKiJfA?usp=sharing), lalu simpan di Google Drive `MyDrive/Citra Drone Kampus/` dan folder proyek di `MyDrive/Proyek-Kanopi-Kampus/`.
 2. Buka `pengolahan-citra-digidaw-klp7.ipynb` di Google Colab.
 3. Jalankan sel bagian 0 (sel pemulihan) setiap sesi baru, lalu jalankan semua sel secara berurutan.
 4. Sel yang lambat menyimpan hasilnya ke Drive (`results/dataset/metadata.csv`, `anotasi/fitur_grid18/`, `results/area/prediksi_129_18ciri.csv`). Hapus file tersebut bila ingin menghitung ulang dari nol.
@@ -57,7 +57,7 @@ print(hasil['pct_model'], hasil['luas_m2'])
 
 | Data | Keterangan |
 |---|---|
-| Foto drone | 131 foto 4000×3000 px, drone Potensic ATOM 2, Kampus Hijau UHO, Kendari. Sesi 4, 6, dan 12 Desember 2026, ketinggian sekitar 91–120 m, GSD sekitar 4,1 cm/piksel. Dua duplikat dibuang, tersisa 129 foto. Diambil oleh tim sendiri. |
+| Foto drone | 131 foto 4000×3000 px, drone Potensic ATOM 2, Kampus Hijau UHO, Kendari. Sesi 4, 6, dan 12 Desember 2026, ketinggian sekitar 91–120 m, GSD sekitar 4,1 cm/piksel. Dua duplikat dibuang, tersisa 129 foto. Diambil oleh tim sendiri. Tautan: [Google Drive](https://drive.google.com/drive/folders/1atj4ZNy319P14mHKjfCLYwbueMSKiJfA?usp=sharing) |
 | Ground truth | 20 foto (4 per blok spasial), 725 poligon tajuk pohon. Dibuat di Roboflow Annotate dengan bantuan Smart Polygon, lalu diperiksa dan dikoreksi manual. Aturan: hanya tajuk pohon (termasuk meranggas); semak, rumput, tanah, jalan, atap, dan bayangan bukan kanopi. |
 | Uji tambahan | PTSC_0244 dan PTSC_0305 dengan poligon CVAT terpisah (`instances_default.json`), tidak ikut dilatih. |
 
