@@ -1,6 +1,8 @@
 # Analisis Tutupan Kanopi Pohon di Lingkungan Kampus Menggunakan Metode Support Vector Machine dan K-Nearest Neighbor Berbasis Citra Drone
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kuxingliar/pengolahan-citra-digidaw/blob/main/K07_PCD_UAS_Tutupan_Kanopi_UHO.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kuxingliar/pengolahan-citra-digidaw/blob/main/K07_PCD_UAS_Tutupan_Kanopi_UHO.ipynb) [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://pcd-kanopi-uho.streamlit.app)
+
+**Demo daring:** https://pcd-kanopi-uho.streamlit.app (unggah foto drone asli 4000×3000 agar luas dalam m² benar; GSD bawaan 4,1 cm/px)
 
 Proyek Akhir (UAS) Pengolahan Citra Digital (EEA65058), Universitas Halu Oleo. Topik 11: tutupan pohon Kampus Hijau UHO dari foto udara.
 
@@ -41,7 +43,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Demo daring dapat dipasang di Streamlit Community Cloud dengan memilih repo ini dan berkas `app.py`.
+Demo daring sudah dipasang di Streamlit Community Cloud (Python 3.12): https://pcd-kanopi-uho.streamlit.app. Aplikasi gratis ini "tidur" bila lama tidak dibuka, jadi pembukaan pertama bisa butuh sekitar 30 detik.
 
 Memakai modul tanpa notebook:
 
